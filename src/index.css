@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #F8F8F6;
+  --brand-red: #E63223;
+  --brand-green: #009B3A;
+  --ink-black: #111111;
+  --accent-acid: #D9FF00;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-paper);
+    color: var(--ink-black);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+
+  .font-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  .font-mono-noturna {
+    font-family: 'Space Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-acid);
+    outline-offset: 2px;
+  }
+}
+
+/* Textura sutil de papel lambe-lambe / off-white gráfico */
+.paper-texture {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Sistema Neo-Brutalista: bordas duras e sombras deslocadas */
+.brutal-box {
+  border: 2px solid var(--ink-black);
+  box-shadow: 4px 4px 0px var(--ink-black);
+}
+
+.brutal-box-lg {
+  border: 3px solid var(--ink-black);
+  box-shadow: 6px 6px 0px var(--ink-black);
+}
+
+.brutal-press {
+  border: 2px solid var(--ink-black);
+  box-shadow: 4px 4px 0px var(--ink-black);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.brutal-press:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--ink-black);
+}
+
+.brutal-press:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--ink-black);
+}
+
+/* Efeito Duotone Risográfico Noturna (#E63223 + #009B3A) */
+.duotone-noturna {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--brand-red);
+}
+
+.duotone-noturna img {
+  filter: grayscale(100%) contrast(1.32) brightness(1.06);
+  mix-blend-mode: multiply;
+  transition: filter 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.duotone-noturna::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(0, 155, 58, 0.72) 0%,
+    rgba(0, 155, 58, 0.35) 55%,
+    rgba(230, 50, 35, 0.15) 100%
+  );
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .duotone-noturna img,
+.duotone-noturna:hover img {
+  filter: grayscale(0%) contrast(1.04) brightness(1.02);
+  mix-blend-mode: normal;
+  transform: scale(1.03);
+}
+
+.group:hover .duotone-noturna::after,
+.duotone-noturna:hover::after {
+  opacity: 0;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  .brutal-press,
+  .duotone-noturna img,
+  .duotone-noturna::after {
+    transition: none;
+  }
+}

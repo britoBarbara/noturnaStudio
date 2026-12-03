@@ -1,0 +1,8 @@
+{
+  "name": "Estúdio Noturna — Tatuagem Autoral & Cultura Urbana",
+  "description": "Coletivo de tatuagem autoral e cultura urbana localizado na Rua Candelária, 92 — Centro, Rio de Janeiro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
